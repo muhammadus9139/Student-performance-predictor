@@ -14,7 +14,14 @@ import shap
 
 ROOT_DIR = Path(__file__).resolve().parent
 FEATURE_COLUMNS_PATH = ROOT_DIR / "models" / "feature_columns.json"
-DATA_PATH = ROOT_DIR / "data" / "features_300.csv"
+DATA_PATHS = (
+    ROOT_DIR / "data" / "features_300.csv",
+    ROOT_DIR / "sample_data" / "features_300.csv",
+)
+DATA_PATH = next(
+    (path for path in DATA_PATHS if os.path.exists(path)),
+    None,
+)
 MODEL_PATHS = {
     "Week 2": ROOT_DIR / "models" / "model_14.joblib",
     "Week 4": ROOT_DIR / "models" / "model_28.joblib",
@@ -48,10 +55,9 @@ MODEL_AVAILABLE = MODEL is not None and bool(FEATURE_COLUMNS) and not MODEL_ERRO
 if not MODEL_ERROR and not MODELS:
     MODEL_ERROR = "No trained model files were found in the models folder."
 
-DATA_FRAME = (
-    pd.read_csv(DATA_PATH)
-    if os.path.exists(DATA_PATH)
-    else None
+DATA_FRAME = pd.read_csv(DATA_PATH) if DATA_PATH is not None else None
+DATA_UNAVAILABLE_MESSAGE = (
+    "`data/features_300.csv` and `sample_data/features_300.csv` are not available."
 )
 
 FALLBACK_CATEGORICAL_FEATURES = {
@@ -537,7 +543,7 @@ def dashboard_figures(module):
 
 def highest_risk_students():
     if DATA_FRAME is None:
-        return pd.DataFrame(), "data/features_300.csv is not available."
+        return pd.DataFrame(), DATA_UNAVAILABLE_MESSAGE
     if not FEATURE_COLUMNS or MODEL is None:
         return pd.DataFrame(), MODEL_ERROR
     model_input = prepare_features(DATA_FRAME)
@@ -734,8 +740,7 @@ with gr.Blocks(title="Student Performance Predictor") as demo:
             peer_comparison_output = gr.Plot(label="Peer comparison")
             if DATA_FRAME is None:
                 gr.Markdown(
-                    "Peer comparison is unavailable because "
-                    "`data/features_300.csv` was not found."
+                    f"Peer comparison is unavailable. {DATA_UNAVAILABLE_MESSAGE}"
                 )
         suggestions_output = gr.Textbox(
             label="Suggested supportive actions", lines=6
@@ -828,7 +833,7 @@ with gr.Blocks(title="Student Performance Predictor") as demo:
     with gr.Tab("Dashboard"):
         if DATA_FRAME is None:
             gr.Markdown(
-                "`data/features_300.csv` is not available; dashboard charts are disabled."
+                f"{DATA_UNAVAILABLE_MESSAGE} Dashboard charts are disabled."
             )
         else:
             if "code_module" in DATA_FRAME.columns:
@@ -893,7 +898,7 @@ with gr.Blocks(title="Student Performance Predictor") as demo:
     with gr.Tab("At-Risk Students"):
         if DATA_FRAME is None:
             gr.Markdown(
-                "`data/features_300.csv` is not available; student ranking is disabled."
+                f"{DATA_UNAVAILABLE_MESSAGE} Student ranking is disabled."
             )
         else:
             gr.Markdown("Load the 50 highest predicted at-risk probabilities.")
