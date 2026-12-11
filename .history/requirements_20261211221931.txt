@@ -1,0 +1,9 @@
+﻿gradio
+plotly
+shap
+lightgbm
+xgboost
+scikit-learn
+pandas
+numpy
+joblib
