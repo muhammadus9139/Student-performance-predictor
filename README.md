@@ -5,6 +5,13 @@ sdk: gradio
 app_file: app.py
 ---
 
+---
+title: Student Performance Predictor
+emoji: 🎓
+sdk: gradio
+app_file: app.py
+---
+
 # Student Performance Predictor
 
 An early-warning tool that estimates student risk from course, assessment, and learning-activity features.
@@ -89,3 +96,4 @@ The models were trained on UK Open University data and have not been validated o
 ## Team
 
 - [Add team member names here.]
+
