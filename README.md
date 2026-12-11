@@ -1,3 +1,10 @@
+﻿---
+title: Student Performance Predictor
+emoji: 🎓
+sdk: gradio
+app_file: app.py
+---
+
 # Student Performance Predictor
 
 An early-warning tool that estimates student risk from course, assessment, and learning-activity features.
@@ -17,7 +24,7 @@ The notebook creates saved feature tables for days 14, 28, 56, and 300. The app 
 
 ### Leakage prevention
 
-`final_result` and `at_risk` are targets, not model inputs. Final Exam scores are excluded, and `date_unregistration` is used only to filter students who had already withdrawn before an early cutoff—not as a feature.
+`final_result` and `at_risk` are targets, not model inputs. Final Exam scores are excluded, and `date_unregistration` is used only to filter students who had already withdrawn before an early cutoffâ€”not as a feature.
 
 ## Results
 
@@ -58,21 +65,21 @@ The app loads model artifacts from `models/`. `data/features_300.csv` is optiona
 
 ```text
 student-performance-predictor/
-├── app.py
-├── notebook.ipynb
-├── requirements.txt
-├── data/
-│   ├── oulad.zip
-│   ├── features_14.csv
-│   ├── features_28.csv
-│   ├── features_56.csv
-│   └── features_300.csv
-└── models/
-    ├── feature_columns.json
-    ├── model.joblib       # Full-course model
-    ├── model_14.joblib
-    ├── model_28.joblib
-    └── model_56.joblib
+â”œâ”€â”€ app.py
+â”œâ”€â”€ notebook.ipynb
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ oulad.zip
+â”‚   â”œâ”€â”€ features_14.csv
+â”‚   â”œâ”€â”€ features_28.csv
+â”‚   â”œâ”€â”€ features_56.csv
+â”‚   â””â”€â”€ features_300.csv
+â””â”€â”€ models/
+    â”œâ”€â”€ feature_columns.json
+    â”œâ”€â”€ model.joblib       # Full-course model
+    â”œâ”€â”€ model_14.joblib
+    â”œâ”€â”€ model_28.joblib
+    â””â”€â”€ model_56.joblib
 ```
 
 ## Limitations
